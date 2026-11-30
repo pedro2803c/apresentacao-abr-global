@@ -53,7 +53,7 @@
 .gm-skill-node.explored{border-left:4px solid var(--o)}
 .gm-skill-node .num{font-size:11px;display:block}
 .gm-skill-node b{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(11px,1vw,16px);text-transform:uppercase;display:block;margin-top:2px}
-.gm-skill-detail{margin-top:12px;padding:12px 14px;background:var(--k);color:var(--c);border-left:4px solid var(--o);font-size:clamp(11px,.9vw,15px);line-height:1.45;display:none}
+.gm-skill-detail{margin-top:12px;padding:12px 14px;background:var(--k);color:var(--c);border-left:4px solid var(--o);font-family:Inter,sans-serif;font-size:clamp(11px,.9vw,15px);letter-spacing:0;word-spacing:normal;text-transform:none;line-height:1.5;display:none}
 .gm-skill-detail.show{display:block}
 
 /* Mechanic 02: ABR Priority Selector */
@@ -63,11 +63,11 @@
 .gm-prio-card.sel{background:var(--o);border-color:var(--o);color:var(--k)}
 .gm-prio-card b{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(11px,1vw,16px);text-transform:uppercase;display:block;margin-bottom:4px}
 .gm-prio-card span{font-size:clamp(10px,.82vw,14px);opacity:.85;display:block;line-height:1.35}
-.gm-prio-out{margin-top:10px;padding:10px 14px;border:1px solid rgba(242,233,223,.25);background:rgba(8,8,8,.85);font-size:clamp(10px,.85vw,14px);display:none}
+.gm-prio-out{margin-top:10px;padding:12px 16px;border:1px solid rgba(242,233,223,.25);background:rgba(8,8,8,.9);font-family:Inter,sans-serif;font-size:clamp(11px,.9vw,14px);letter-spacing:0;word-spacing:normal;text-transform:none;line-height:1.55;display:none}
 .gm-prio-out.show{display:block}
 
 /* Mechanic 03: Operation Europe Explorer */
-.gm-eu-detail{margin-top:12px;padding:12px 16px;background:rgba(232,61,39,.12);border:1.5px solid var(--o);color:var(--c);display:none;justify-content:space-between;gap:16px;align-items:center}
+.gm-eu-detail{margin-top:12px;padding:12px 16px;background:rgba(232,61,39,.12);border:1.5px solid var(--o);color:var(--c);font-family:Inter,sans-serif;letter-spacing:0;word-spacing:normal;text-transform:none;line-height:1.5;display:none;justify-content:space-between;gap:16px;align-items:center}
 .gm-eu-detail.show{display:flex}
 .gm-eu-lp{border:1px solid rgba(242,233,223,.3);padding:8px 12px;background:#0b0b0b;min-width:220px;font-size:11px}
 
@@ -76,11 +76,11 @@
 .gm-eco-nodes{display:flex;flex-wrap:wrap;gap:8px}
 .gm-eco-node{border:1.5px solid rgba(242,233,223,.3);padding:8px 12px;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(10px,.85vw,14px);text-transform:uppercase;cursor:pointer;background:rgba(8,8,8,.7);color:var(--c);transition:all .2s}
 .gm-eco-node.on{background:var(--o);border-color:var(--o);color:var(--k)}
-.gm-eco-panel{border:1.5px solid rgba(242,233,223,.25);padding:12px;background:rgba(8,8,8,.88);font-size:clamp(10px,.82vw,13px);line-height:1.4}
+.gm-eco-panel{border:1.5px solid rgba(242,233,223,.25);padding:12px;background:rgba(8,8,8,.88);font-family:Inter,sans-serif;font-size:clamp(10px,.85vw,14px);letter-spacing:0;word-spacing:normal;text-transform:none;line-height:1.5}
 .gm-eco-panel h4{font-family:Archivo,sans-serif;font-weight:900;color:var(--o);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px;font-size:11px}
 
 /* Mechanic 06: Final Strategy Challenge & Summary Modal */
-.gm-final-box{margin-top:16px;text-align:left;background:rgba(8,8,8,.88);border:1.5px solid rgba(242,233,223,.25);padding:14px}
+.gm-final-box{margin-top:16px;text-align:left;background:rgba(8,8,8,.88);border:1.5px solid rgba(242,233,223,.25);padding:14px;font-family:Inter,sans-serif;letter-spacing:0;word-spacing:normal;text-transform:none;line-height:1.5}
 .gm-final-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
 .gm-summary-pre{white-space:pre-wrap;font-family:Inter,sans-serif;font-size:14px;line-height:1.55;background:#111;border:1px solid rgba(242,233,223,.2);padding:20px;max-height:55vh;overflow-y:auto;margin:16px 0}
 
