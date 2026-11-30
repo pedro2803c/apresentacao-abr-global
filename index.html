@@ -360,16 +360,17 @@ function go(n,instant){
   const me=curTr=transition(MOB?'red':type,word,dir,enter).eventCallback('onComplete',()=>busy=false);
   setTimeout(()=>{if(curTr===me&&busy){me.progress(1);busy=false}},2600);
 }
+function step(d){if(busy&&curTr){curTr.progress(1);busy=false}go(i+d)}
 if(HAS&&!RM)S.forEach((s,k)=>TL[k]=build(s,k));
 addEventListener('keydown',e=>{
-  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
-  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();step(1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();step(-1)}
   if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);
   if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 });
-addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
+addEventListener('click',e=>step(e.clientX>innerWidth/2?1:-1));
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1)});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
 
 /* --- cursor, magnetic hover, parallax (desktop only) --- */
 if(HAS&&!RM&&!MOB){
