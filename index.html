@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="gamification.css">
 <style>
 :root{--k:#080808;--c:#F2E9DF;--o:#E83D27;--g:#77736F;--od:#8f2314}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -350,6 +351,7 @@ function go(n,instant){
     nav.textContent=String(n+1).padStart(2,'0')+' / '+S.length;
     if(HAS)gsap.to(bar,{width:((n+1)/S.length*100)+'%',duration:.6,ease:'power2.out'});else bar.style.width=((n+1)/S.length*100)+'%';
     history.replaceState(null,'','#'+(n+1));play(to,true);marq(to,true);
+    window.ABR_GAME&&window.ABR_GAME.onSlideChange(n);
     if(HAS&&!RM){const t=TL[n];t.progress(0).timeScale(dir<0&&!instant?1.4:1).play();
       setTimeout(()=>{if(i===n&&t.progress()<1&&!t.reversed())t.progress(1)},4500)}};
   if(!HAS||RM||instant||prev<0){enter();return}
@@ -368,7 +370,8 @@ addEventListener('keydown',e=>{
   if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);
   if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 });
-addEventListener('click',e=>step(e.clientX>innerWidth/2?1:-1));
+addEventListener('click',e=>{if(e.target.closest('.gm-ui,button,a,input,[data-interactive]'))return;step(e.clientX>innerWidth/2?1:-1)});
+window.ABR_GO=go;window.ABR_STEP=step;
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
 
@@ -391,5 +394,6 @@ go((parseInt(location.hash.slice(1))||1)-1,true);
 if(HAS&&!RM&&location.search.includes('end')){TL[i].progress(1);gsap.globalTimeline.pause()}
 })();
 </script>
+<script src="gamification.js"></script>
 </body>
 </html>
