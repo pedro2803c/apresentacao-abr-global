@@ -4,25 +4,43 @@
 <meta charset="UTF-8">
 <title>Pedro Henrique × ABR Global</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <style>
-:root{--k:#0B0B0B;--c:#ECE5D8;--o:#FF4D1F;--g:#8A857C}
+:root{--k:#080808;--c:#F2E9DF;--o:#E83D27;--g:#77736F;--od:#8f2314}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+body.cur,body.cur *{cursor:none}
 .deck{width:100vw;height:100vh;display:grid;place-items:center}
-.s{position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s;padding:5.5% 6%;color:var(--c);background:var(--k)}
-.s.on{opacity:1;pointer-events:auto}
+.s{position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;visibility:hidden;padding:5.5% 6%;color:var(--c);background:var(--k)}
+.s.on{visibility:visible}
 .cream{background:var(--c);color:var(--k)}.org{background:var(--o);color:var(--k)}
-.h{font-family:Archivo;font-weight:900;letter-spacing:-.045em;line-height:.88;text-transform:uppercase}
+.h{font-family:Archivo;font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase}
 .lc{text-transform:none;letter-spacing:-.05em}
-.t{font-size:clamp(14px,1.25vw,22px);line-height:1.5;max-width:46ch;color:inherit;opacity:.85}
+.t{font-size:clamp(14px,1.25vw,22px);line-height:1.5;max-width:46ch;opacity:.85}
 .lab{font-family:Archivo;font-weight:800;font-size:clamp(10px,.8vw,14px);letter-spacing:.25em;text-transform:uppercase}
-.o{color:var(--o)}
-/* halftone */
-.ht{position:absolute;border-radius:50%;background-image:radial-gradient(circle,currentColor 32%,transparent 34%);background-size:9px 9px;-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%)}
-.grain::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+.o{color:var(--o)}.org .o{color:var(--c)}
+.z{position:relative;z-index:2}
+/* split text */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.ch{display:inline-block;will-change:transform}
+/* halftone + grain */
+.ht{position:absolute;border-radius:50%;background-image:radial-gradient(circle,currentColor 32%,transparent 34%);background-size:9px 9px;-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-3%,-2%)}}
+/* media / video slots */
+.media{position:absolute;overflow:hidden;background:#111;z-index:0}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;filter:grayscale(1) contrast(1.25)}
+.media.ready video{opacity:1}
+.media::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.55) 28%,transparent 31%);background-size:5px 5px;mix-blend-mode:multiply;pointer-events:none}
+.ph{position:absolute;inset:-20%;background:radial-gradient(circle at 30% 40%,#3a3a3a,transparent 45%),radial-gradient(circle at 70% 70%,#262626,transparent 50%),#0d0d0d;animation:drift 14s ease-in-out infinite alternate}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(232,61,39,.55),transparent 35%);background-size:70% 70%;background-repeat:no-repeat;animation:light 9s ease-in-out infinite alternate}
+.media.ready .ph{display:none}
+@keyframes drift{to{transform:scale(1.15) translate(4%,-3%)}}
+@keyframes light{0%{background-position:-20% 10%}100%{background-position:120% 80%}}
 /* chrome */
-.top,.bot{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center}
+.top,.bot{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;z-index:3}
 .top{top:4%}.bot{bottom:4%}
 .logo{font-family:Archivo;font-weight:900;font-size:clamp(18px,1.8vw,32px)}
 .logo i{color:var(--o);font-style:normal}
@@ -30,203 +48,344 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Inter,sans-ser
 .num{font-family:Archivo;font-weight:900;color:var(--o)}
 /* keys */
 .keys{display:flex;gap:1%;justify-content:center}
-.key{width:7.5%;aspect-ratio:1;background:linear-gradient(#2a2a2a,#0d0d0d);border-radius:12%;box-shadow:0 .6vw 0 #000,0 1vw 2vw rgba(0,0,0,.35),inset 0 .2vw 0 #444;display:grid;place-items:center;color:var(--c);font-family:Inter;font-weight:500;font-size:clamp(14px,1.6vw,30px)}
+.key{width:7.5%;aspect-ratio:1;background:linear-gradient(#2a2a2a,#0d0d0d);border-radius:12%;box-shadow:0 .6vw 0 #000,0 1vw 2vw rgba(0,0,0,.35),inset 0 .2vw 0 #444;display:grid;place-items:center;color:var(--c);font-weight:500;font-size:clamp(14px,1.6vw,30px);transition:transform .15s,box-shadow .15s}
+.key:hover{transform:translateY(.4vw);box-shadow:0 .2vw 0 #000,0 .4vw 1vw rgba(0,0,0,.3),inset 0 .2vw 0 #444}
+.key.r{background:var(--o);color:var(--k);box-shadow:0 .6vw 0 var(--od)}
 .grid{display:grid;gap:2.2%}
-.card{border-top:2px solid currentColor;padding-top:1.2em}
+.card{border-top:2px solid currentColor;padding-top:1.2em;position:relative}
 .card h3{font-family:Archivo;font-weight:900;font-size:clamp(14px,1.5vw,28px);text-transform:uppercase;letter-spacing:-.02em;margin:.4em 0}
-.card p,.card li{font-size:clamp(11px,.95vw,17px);line-height:1.45;opacity:.8}
+.card p,.card li{font-size:clamp(11px,.95vw,17px);line-height:1.45;opacity:.85}
 .card ul{list-style:none}.card li::before{content:"→ ";color:var(--o)}
 .big{font-size:clamp(40px,7vw,130px)}
-.stack{position:absolute;left:-2%;right:-2%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
-.stack div{font-family:Archivo;font-weight:900;font-size:16.5vw;font-size:min(13.2vw,23.5vh);line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-align:center;color:var(--c)}
+.stack{position:absolute;left:-2%;right:-2%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:1}
+.stack div{font-family:Archivo;font-weight:900;font-size:min(13.2vw,23.5vh);line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-align:center;color:var(--c)}
 .stack div.out{color:transparent;-webkit-text-stroke:2px var(--c)}
-.nav{position:fixed;bottom:14px;right:18px;color:#777;font:12px Inter;z-index:9}
-.bar{position:fixed;left:0;top:0;height:3px;background:var(--o);z-index:9;transition:width .4s}
 .flow{display:flex;gap:1%;align-items:stretch}
-.flow .st{flex:1;border:1.5px solid rgba(236,229,216,.25);padding:1.2vw;position:relative}
-.flow .st:nth-child(odd){background:rgba(255,77,31,.08)}
+.flow .st{flex:1;border:1.5px solid rgba(242,233,223,.25);padding:1.2vw;position:relative;background:rgba(8,8,8,.55);transition:background .3s,border-color .3s}
+.flow .st:hover{background:var(--o);border-color:var(--o)}.flow .st:hover .num{color:var(--k)}
 .flow .st b{font-family:Archivo;font-weight:900;font-size:clamp(11px,1.05vw,19px);text-transform:uppercase;display:block;margin:.6em 0 .4em}
-.flow .st span{font-size:clamp(9px,.78vw,14px);opacity:.75;line-height:1.4;display:block}
-.stat b{font-family:Archivo;font-weight:900;font-size:clamp(28px,4vw,76px);letter-spacing:-.05em;line-height:.9;display:block;white-space:nowrap;margin-bottom:.3em}.stat p{font-size:clamp(11px,.95vw,17px);line-height:1.45}
-.pill{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:.45em 1.1em;margin:.25em;font-family:Archivo;font-weight:800;font-size:clamp(10px,1vw,18px);text-transform:uppercase}
+.flow .st span{font-size:clamp(9px,.78vw,14px);opacity:.8;line-height:1.4;display:block}
+.stat b{font-family:Archivo;font-weight:900;font-size:clamp(28px,4vw,76px);letter-spacing:-.05em;line-height:.9;display:block;white-space:nowrap;margin-bottom:.3em}
+.stat p{font-size:clamp(11px,.95vw,17px);line-height:1.45}
+.pill{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:.45em 1.1em;margin:.25em;font-family:Archivo;font-weight:800;font-size:clamp(10px,1vw,18px);text-transform:uppercase;transition:background .25s,color .25s}
+.pill:hover{background:var(--o);border-color:var(--o);color:var(--k)}
+.marq{position:absolute;white-space:nowrap;font-family:Archivo;font-weight:900;letter-spacing:-.05em;line-height:.8;pointer-events:none;z-index:1}
+/* transition layer */
+#tr{position:fixed;inset:0;z-index:40;pointer-events:none}
+#tr .p{position:absolute;inset:0;background:var(--o);visibility:hidden}
+#tr .bars{position:absolute;inset:0;display:flex}
+#tr .bars i{flex:1;background:var(--k);transform:scaleY(0);transform-origin:top}
+#tr .word{position:absolute;top:50%;left:0;transform:translateY(-50%);font-family:Archivo;font-weight:900;font-size:40vh;letter-spacing:-.06em;color:var(--k);white-space:nowrap;visibility:hidden;line-height:.8}
+/* UI */
+.nav{position:fixed;bottom:14px;right:18px;color:var(--g);font:12px Inter;z-index:60;letter-spacing:.1em}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--o);z-index:60;width:0}
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--o);z-index:70;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s}
+#cur.big{width:64px;height:64px;background:var(--c)}
+.hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);color:var(--g);font:11px Inter;letter-spacing:.2em;text-transform:uppercase;z-index:60}
+@media (prefers-reduced-motion:reduce){.grain,.ph,.ph::before{animation:none}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
+<div class="grain"></div>
+<div id="tr"><div class="p"></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="word"></div></div>
+<div id="cur"></div>
 <div class="deck">
 
-<!-- 01 CAPA -->
-<section class="s grain">
-  <div class="ht" style="color:#555;width:70%;height:140%;right:-15%;top:-20%"></div>
-  <div class="ht" style="color:var(--o);width:35%;height:60%;right:12%;top:30%;background-size:7px 7px"></div>
+<!-- 01 CAPA — vídeo 01 -->
+<section class="s" data-tr="circle">
+  <div class="media par" data-v="v01" style="right:0;top:0;width:58%;height:100%"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 38%,transparent 75%);z-index:1"></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini" style="text-align:right">Design • Experience<br>Technology</div></div>
-  <div style="position:absolute;left:6%;bottom:16%">
-    <div class="lab o" style="margin-bottom:2vh">Proposta de colaboração</div>
-    <h1 class="h big">Pedro<br>Henrique<br><span class="o">× ABR</span> Global</h1>
+  <div class="z" style="position:absolute;left:6%;bottom:16%">
+    <div class="lab o rv" style="margin-bottom:2vh">Proposta de colaboração</div>
+    <h1 class="h big sp" data-anim="scale">Pedro<br>Henrique<br><span class="o">× ABR</span> Global</h1>
   </div>
   <div class="bot"><div class="mini">#UX/UI • Product • Digital Experience</div><div class="mini">2026</div></div>
 </section>
 
 <!-- 02 QUEM SOU -->
-<section class="s cream">
+<section class="s cream" data-tr="red">
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">01</span> — Quem sou eu</div></div>
   <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5%;height:100%;align-items:center">
     <div>
-      <div class="lab o" style="margin-bottom:2vh">UX/UI Designer • Product Designer • Digital Experience</div>
-      <h2 class="h lc" style="font-size:clamp(34px,5vw,92px)">Design que conecta pessoas, produtos e negócios.</h2>
-      <p class="t" style="margin-top:3vh">Designer Digital com mais de 5 anos criando experiências, produtos e interfaces orientados às necessidades dos usuários e aos objetivos de negócio.</p>
+      <div class="lab o rv" style="margin-bottom:2vh">UX/UI Designer • Product Designer • Digital Experience</div>
+      <h2 class="h lc sp" style="font-size:clamp(34px,5vw,92px)">Design que conecta pessoas, produtos e negócios.</h2>
+      <p class="t rv" style="margin-top:3vh">Designer Digital com mais de 5 anos criando experiências, produtos e interfaces orientados às necessidades dos usuários e aos objetivos de negócio.</p>
     </div>
-    <div class="keys" style="flex-direction:column;align-items:flex-end;gap:2vh">
-      <div style="display:flex;gap:1vw"><div class="key" style="width:7vw">P</div><div class="key" style="width:7vw">E</div><div class="key" style="width:7vw">S</div></div>
-      <div style="display:flex;gap:1vw"><div class="key" style="width:7vw">D</div><div class="key" style="width:7vw;background:var(--o);color:var(--k);box-shadow:0 .6vw 0 #a52a0c">E</div><div class="key" style="width:7vw">S</div></div>
-      <div style="display:flex;gap:1vw"><div class="key" style="width:7vw">T</div><div class="key" style="width:7vw">E</div><div class="key" style="width:7vw">C</div></div>
-      <div class="lab" style="margin-top:1vh">Pesquisa. Design. Tecnologia.</div>
+    <div class="keys par" style="flex-direction:column;align-items:flex-end;gap:2vh" data-depth="18">
+      <div style="display:flex;gap:1vw"><div class="key mag" style="width:7vw">P</div><div class="key mag" style="width:7vw">E</div><div class="key mag" style="width:7vw">S</div></div>
+      <div style="display:flex;gap:1vw"><div class="key mag" style="width:7vw">D</div><div class="key r mag" style="width:7vw">E</div><div class="key mag" style="width:7vw">S</div></div>
+      <div style="display:flex;gap:1vw"><div class="key mag" style="width:7vw">T</div><div class="key mag" style="width:7vw">E</div><div class="key mag" style="width:7vw">C</div></div>
+      <div class="lab rv" style="margin-top:1vh">Pesquisa. Design. Tecnologia.</div>
     </div>
   </div>
 </section>
 
-<!-- 03 PILARES (statement) -->
-<section class="s grain">
+<!-- 03 PILARES -->
+<section class="s" data-tr="word" data-word="DESIGN">
   <div class="stack">
-    <div class="out">PESQUISA</div><div style="color:var(--o)">DESIGN</div><div class="out">TECNOLOGIA</div>
+    <div class="out row" data-dir="-1">PESQUISA</div><div class="row" style="color:var(--o)" data-dir="1">DESIGN</div><div class="out row" data-dir="-1">TECNOLOGIA</div>
   </div>
-  <div class="bot"><div class="mini">Transformo necessidades e oportunidades em experiências funcionais, intuitivas e consistentes</div><div class="logo">P<i>.</i>H</div></div>
+  <div class="bot"><div class="mini rv">Transformo necessidades e oportunidades em experiências funcionais, intuitivas e consistentes</div><div class="logo">P<i>.</i>H</div></div>
 </section>
 
-<!-- 04 EXPERIÊNCIA -->
-<section class="s">
+<!-- 04 EXPERIÊNCIA — vídeo 02 -->
+<section class="s" data-tr="bars">
+  <div class="media par" data-v="v02" data-depth="-14" style="right:-2%;top:-2%;width:44%;height:52%"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">02</span> — Experiência profissional</div></div>
-  <div style="margin-top:6%">
-    <h2 class="h" style="font-size:clamp(30px,4.2vw,78px)">Experiência construída.<br><span class="o">Projetos reais.</span> Diferentes mercados.</h2>
+  <div class="z" style="margin-top:6%">
+    <h2 class="h sp" style="font-size:clamp(30px,4.2vw,78px)">Experiência construída.<br><span class="o">Projetos reais.</span> Diferentes mercados.</h2>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1.3fr 1fr;margin-top:5%">
-    <div class="card"><div class="lab o">Jun 2024 — Set 2025</div><h3>Beeviral</h3><p>UX/UI Designer. Projetos digitais, interfaces, experiência do usuário e soluções visuais.</p></div>
-    <div class="card"><div class="lab o">Marcas e projetos</div>
-      <div style="margin-top:.8em"><span class="pill">Globoplay</span><span class="pill">iFood</span><span class="pill">Doots</span><span class="pill">Lacta</span><span class="pill">eureciclo</span></div></div>
-    <div class="card"><div class="lab o">Projeto autoral • 2025</div><h3>Honey+</h3><p>Plataforma de avaliação de filmes: pesquisa, estrutura de produto e interface.</p></div>
+  <div class="grid z" style="grid-template-columns:1fr 1.3fr 1fr;margin-top:5%">
+    <div class="card rv"><div class="lab o">Jun 2024 — Set 2025</div><h3>Beeviral</h3><p>UX/UI Designer. Projetos digitais, interfaces, experiência do usuário e soluções visuais.</p></div>
+    <div class="card rv"><div class="lab o">Marcas e projetos</div>
+      <div style="margin-top:.8em"><span class="pill mag">Globoplay</span><span class="pill mag">iFood</span><span class="pill mag">Doots</span><span class="pill mag">Lacta</span><span class="pill mag">eureciclo</span></div></div>
+    <div class="card rv"><div class="lab o">Projeto autoral • 2025</div><h3>Honey+</h3><p>Plataforma de avaliação de filmes: pesquisa, estrutura de produto e interface.</p></div>
   </div>
+  <div class="marq" data-speed="40" style="bottom:-3%;left:0;font-size:22vh;color:transparent;-webkit-text-stroke:1.5px rgba(242,233,223,.18)">GLOBOPLAY • IFOOD • DOOTS • LACTA • EURECICLO • HONEY+ • GLOBOPLAY • IFOOD • DOOTS • LACTA • EURECICLO • HONEY+ •</div>
 </section>
 
-<!-- 05 ESPECIALIDADES -->
-<section class="s cream">
+<!-- 05 ESPECIALIDADES — vídeo 03 -->
+<section class="s cream" data-tr="red">
+  <div class="media par" data-v="v03" data-depth="-10" style="right:6%;top:13%;width:24%;height:22%"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">03</span> — Especialidades</div></div>
-  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Não é apenas sobre design.<br><span class="o">É sobre como as coisas funcionam.</span></h2>
+  <h2 class="h sp" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%;max-width:66%">Não é apenas sobre design.<br><span class="o">É sobre como as coisas funcionam.</span></h2>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);row-gap:4vh;margin-top:4%">
-    <div class="card"><span class="num">01</span><h3>UX Research</h3><p>Comportamentos, necessidades e dificuldades viram oportunidades.</p></div>
-    <div class="card"><span class="num">02</span><h3>UX/UI Design</h3><p>Problemas viram jornadas intuitivas e interfaces funcionais.</p></div>
-    <div class="card"><span class="num">03</span><h3>Product Design</h3><p>Produtos que conectam experiência do usuário e negócio.</p></div>
-    <div class="card"><span class="num">04</span><h3>Design Systems</h3><p>Padrões e componentes para consistência e escala.</p></div>
-    <div class="card"><span class="num">05</span><h3>Web Design</h3><p>Sites e landing pages com foco em comunicação e conversão.</p></div>
-    <div class="card"><span class="num">06</span><h3>AI & Automation</h3><p>IA e ferramentas digitais para simplificar processos.</p></div>
+    <div class="card rv"><span class="num">01</span><h3>UX Research</h3><p>Comportamentos, necessidades e dificuldades viram oportunidades.</p></div>
+    <div class="card rv"><span class="num">02</span><h3>UX/UI Design</h3><p>Problemas viram jornadas intuitivas e interfaces funcionais.</p></div>
+    <div class="card rv"><span class="num">03</span><h3>Product Design</h3><p>Produtos que conectam experiência do usuário e negócio.</p></div>
+    <div class="card rv"><span class="num">04</span><h3>Design Systems</h3><p>Padrões e componentes para consistência e escala.</p></div>
+    <div class="card rv"><span class="num">05</span><h3>Web Design</h3><p>Sites e landing pages com foco em comunicação e conversão.</p></div>
+    <div class="card rv"><span class="num">06</span><h3>AI & Automation</h3><p>IA e ferramentas digitais para simplificar processos.</p></div>
   </div>
 </section>
 
-<!-- 06 ABR -->
-<section class="s org">
-  <div class="ht" style="color:#000;width:60%;height:130%;right:-25%;top:-35%;opacity:.35"></div>
+<!-- 06 ABR — vídeo 05 -->
+<section class="s org" data-tr="circle">
+  <div class="media par" data-v="v05" data-depth="-16" style="right:0;top:12%;width:38%;height:36%;mix-blend-mode:multiply"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
   <div class="top"><div class="logo" style="color:var(--k)">P.H</div><div class="mini"><span style="font-weight:900">04</span> — O que observei na ABR</div></div>
-  <h2 class="h" style="font-size:clamp(28px,4vw,74px);margin-top:5%;max-width:80%">Uma marca com autoridade.<br>Um negócio pronto para expandir.</h2>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:6%;position:relative">
-    <div class="card stat"><b>598 mil</b><p>seguidores: audiência expressiva e canal de relacionamento.</p></div>
-    <div class="card stat"><b>+5.000</b><p>alunos: experiência educacional e comunidade construída.</p></div>
-    <div class="card stat"><b>+10 anos</b><p>conectando negócios ao cenário internacional.</p></div>
-    <div class="card stat"><b>4 frentes</b><p>Importação, China, Operação Europa e educação.</p></div>
+  <h2 class="h sp" style="font-size:clamp(26px,3.4vw,64px);margin-top:5%;max-width:58%">Uma marca com autoridade.<br>Um negócio pronto para expandir.</h2>
+  <div class="grid z" style="grid-template-columns:repeat(4,1fr);margin-top:6%">
+    <div class="card stat rv"><b><span class="cnt" data-to="598">0</span> mil</b><p>seguidores: audiência expressiva e canal de relacionamento.</p></div>
+    <div class="card stat rv"><b>+<span class="cnt" data-to="5000" data-fmt="pt">0</span></b><p>alunos: experiência educacional e comunidade construída.</p></div>
+    <div class="card stat rv"><b>+<span class="cnt" data-to="10">0</span> anos</b><p>conectando negócios ao cenário internacional.</p></div>
+    <div class="card stat rv"><b><span class="cnt" data-to="4">0</span> frentes</b><p>Importação, China, Operação Europa e educação.</p></div>
   </div>
-  <div class="bot"><div class="mini" style="max-width:60%">Minha percepção: conectar ainda mais a força da marca à experiência digital dos clientes</div></div>
+  <div class="bot"><div class="mini rv" style="max-width:60%">Minha percepção: conectar ainda mais a força da marca à experiência digital dos clientes</div></div>
 </section>
 
-<!-- 07 VALOR -->
-<section class="s">
+<!-- 07 VALOR — vídeo 04 -->
+<section class="s" data-tr="bars">
+  <div class="media par" data-v="v04" data-depth="-12" style="right:0;top:0;width:36%;height:44%"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">05</span> — Onde posso agregar valor</div></div>
-  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Design e tecnologia<br><span class="o">a serviço do crescimento.</span></h2>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:5%">
-    <div class="card"><span class="num">01</span><h3>Digital Experience & Conversão</h3><ul><li>Landing pages estratégicas</li><li>UX/UI e arquitetura</li><li>Experiência mobile</li><li>Formulários otimizados</li><li>Jornadas comerciais</li></ul></div>
-    <div class="card"><span class="num">02</span><h3>Produtos Digitais</h3><ul><li>Áreas de membros</li><li>Onboarding de alunos</li><li>Interfaces e dashboards</li><li>Organização de conteúdo</li><li>Design Systems</li></ul></div>
-    <div class="card"><span class="num">03</span><h3>Comunicação & Direção de Arte</h3><ul><li>Direção de arte</li><li>Criativos de campanha</li><li>Apresentações comerciais</li><li>Materiais e PDFs</li><li>Identidade de campanhas</li></ul></div>
-    <div class="card"><span class="num">04</span><h3>IA & Automação</h3><ul><li>Assistentes com IA</li><li>Qualificação de leads</li><li>Integrações com CRM</li><li>Follow-up automático</li><li>Processos comerciais</li></ul></div>
+  <h2 class="h sp z" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Design e tecnologia<br><span class="o">a serviço do crescimento.</span></h2>
+  <div class="grid z" style="grid-template-columns:repeat(4,1fr);margin-top:5%">
+    <div class="card rv"><span class="num">01</span><h3>Digital Experience & Conversão</h3><ul><li>Landing pages estratégicas</li><li>UX/UI e arquitetura</li><li>Experiência mobile</li><li>Formulários otimizados</li><li>Jornadas comerciais</li></ul></div>
+    <div class="card rv"><span class="num">02</span><h3>Produtos Digitais</h3><ul><li>Áreas de membros</li><li>Onboarding de alunos</li><li>Interfaces e dashboards</li><li>Organização de conteúdo</li><li>Design Systems</li></ul></div>
+    <div class="card rv"><span class="num">03</span><h3>Comunicação & Direção de Arte</h3><ul><li>Direção de arte</li><li>Criativos de campanha</li><li>Apresentações comerciais</li><li>Materiais e PDFs</li><li>Identidade de campanhas</li></ul></div>
+    <div class="card rv"><span class="num">04</span><h3>IA & Automação</h3><ul><li>Assistentes com IA</li><li>Qualificação de leads</li><li>Integrações com CRM</li><li>Follow-up automático</li><li>Processos comerciais</li></ul></div>
   </div>
 </section>
 
 <!-- 08 EUROPA statement -->
-<section class="s cream">
+<section class="s cream" data-tr="word" data-word="EUROPA">
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">06</span> — Aplicação prática</div></div>
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4vh">
-    <div class="lab">Uma oportunidade que merece uma experiência à altura</div>
-    <div class="keys" style="width:100%"><div class="key">E</div><div class="key">U</div><div class="key">R</div><div class="key" style="background:var(--o);color:var(--k);box-shadow:0 .6vw 0 #a52a0c">O</div><div class="key">P</div><div class="key">A</div></div>
+  <div class="marq" data-speed="60" style="top:8%;left:0;font-size:30vh;color:transparent;-webkit-text-stroke:1.5px rgba(8,8,8,.1)">OPERAÇÃO EUROPA • OPERAÇÃO EUROPA • OPERAÇÃO EUROPA •</div>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4vh;z-index:2">
+    <div class="lab rv">Uma oportunidade que merece uma experiência à altura</div>
+    <div class="keys par" data-depth="20" style="width:100%"><div class="key mag">E</div><div class="key mag">U</div><div class="key mag">R</div><div class="key r mag">O</div><div class="key mag">P</div><div class="key mag">A</div></div>
   </div>
   <div class="bot"><div class="mini">#OperaçãoEuropa</div><div class="mini">Projeto-piloto</div></div>
 </section>
 
-<!-- 09 EUROPA detalhe -->
-<section class="s">
+<!-- 09 EUROPA detalhe — vídeo 06 -->
+<section class="s" data-tr="red">
+  <div class="media par" data-v="v06" data-depth="-10" style="left:0;bottom:0;width:100%;height:30%"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
+  <div style="position:absolute;left:0;right:0;bottom:30%;height:12%;background:linear-gradient(transparent,var(--k));transform:rotate(180deg);z-index:1"></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">06</span> — Operação Europa</div></div>
-  <div class="lab o" style="margin-top:5%">A estrutura hoje</div>
-  <div class="flow" style="margin-top:2vh">
-    <div class="st"><span class="num">01</span><b>Fornecimento</b><span>de mercadorias</span></div>
-    <div class="st"><span class="num">02</span><b>Treinamento</b><span>e suporte</span></div>
-    <div class="st"><span class="num">03</span><b>Abertura</b><span>de empresa</span></div>
-    <div class="st"><span class="num">04</span><b>Armazenagem</b><span>e distribuição</span></div>
-    <div class="st"><span class="num">05</span><b>Venda</b><span>nos marketplaces europeus</span></div>
+  <div class="lab o rv z" style="margin-top:5%">A estrutura hoje</div>
+  <div class="flow z" style="margin-top:2vh">
+    <div class="st rv"><span class="num">01</span><b>Fornecimento</b><span>de mercadorias</span></div>
+    <div class="st rv"><span class="num">02</span><b>Treinamento</b><span>e suporte</span></div>
+    <div class="st rv"><span class="num">03</span><b>Abertura</b><span>de empresa</span></div>
+    <div class="st rv"><span class="num">04</span><b>Armazenagem</b><span>e distribuição</span></div>
+    <div class="st rv"><span class="num">05</span><b>Venda</b><span>nos marketplaces europeus</span></div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:6%">
-    <div><div class="lab o">Minha proposta</div><h2 class="h lc" style="font-size:clamp(24px,2.8vw,52px);margin-top:1.5vh">Uma landing page que explique a operação de forma clara, visual e estratégica.</h2></div>
-    <div class="card"><ul><li>Como funciona o modelo de negócio</li><li>Quais são as etapas</li><li>O que está incluído</li><li>Quais são os diferenciais</li><li>Respostas às principais dúvidas</li><li>Como avançar comercialmente</li></ul>
-      <p style="margin-top:1.5vh"><b class="o">Objetivo:</b> facilitar a compreensão, fortalecer a confiança e melhorar a experiência.</p></div>
+  <div class="z" style="display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:4%">
+    <div><div class="lab o rv">Minha proposta</div><h2 class="h lc sp" style="font-size:clamp(22px,2.6vw,48px);margin-top:1.5vh">Uma landing page que explique a operação de forma clara, visual e estratégica.</h2></div>
+    <div class="card rv"><ul><li>Como funciona o modelo de negócio</li><li>Quais são as etapas</li><li>O que está incluído</li><li>Quais são os diferenciais</li><li>Respostas às principais dúvidas</li><li>Como avançar comercialmente</li></ul>
+      <p style="margin-top:1.2vh"><b class="o">Objetivo:</b> facilitar a compreensão, fortalecer a confiança e melhorar a experiência.</p></div>
   </div>
 </section>
 
-<!-- 10 ECOSSISTEMA -->
-<section class="s grain">
+<!-- 10 ECOSSISTEMA — vídeo 07 -->
+<section class="s" data-tr="circle">
+  <div class="media par" data-v="v07" data-depth="-8" style="inset:0;opacity:.45"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">07</span> — Ecossistema digital</div></div>
-  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Cada ponto de contato<br><span class="o">faz parte da experiência.</span></h2>
-  <div class="flow" style="margin-top:6%">
-    <div class="st"><span class="num">01</span><b>Atração</b><span>Instagram, campanhas e conteúdo</span></div>
-    <div class="st"><span class="num">02</span><b>Apresentação</b><span>Landing pages e produtos</span></div>
-    <div class="st"><span class="num">03</span><b>Captação</b><span>Formulários e identificação</span></div>
-    <div class="st"><span class="num">04</span><b>Qualificação</b><span>Organização e segmentação</span></div>
-    <div class="st"><span class="num">05</span><b>Relacionamento</b><span>CRM, atendimento, follow-up</span></div>
-    <div class="st"><span class="num">06</span><b>Experiência</b><span>Onboarding e área de membros</span></div>
+  <h2 class="h sp z" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Cada ponto de contato<br><span class="o">faz parte da experiência.</span></h2>
+  <div class="flow z diag" style="margin-top:6%">
+    <div class="st rv"><span class="num">01</span><b>Atração</b><span>Instagram, campanhas e conteúdo</span></div>
+    <div class="st rv"><span class="num">02</span><b>Apresentação</b><span>Landing pages e produtos</span></div>
+    <div class="st rv"><span class="num">03</span><b>Captação</b><span>Formulários e identificação</span></div>
+    <div class="st rv"><span class="num">04</span><b>Qualificação</b><span>Organização e segmentação</span></div>
+    <div class="st rv"><span class="num">05</span><b>Relacionamento</b><span>CRM, atendimento, follow-up</span></div>
+    <div class="st rv"><span class="num">06</span><b>Experiência</b><span>Onboarding e área de membros</span></div>
   </div>
-  <div style="margin-top:3vh;border:1.5px solid var(--o);padding:1.2vw 1.6vw;display:flex;gap:2vw;align-items:center">
+  <div class="z line" style="height:2px;background:var(--o);margin-top:1.5vh;transform-origin:left"></div>
+  <div class="z rv" style="margin-top:3vh;border:1.5px solid var(--o);padding:1.2vw 1.6vw;display:flex;gap:2vw;align-items:center;background:rgba(8,8,8,.7)">
     <div class="lab o" style="white-space:nowrap">Tecnologia como conexão</div>
     <p class="t" style="max-width:none">IA e automações integrando as etapas, respeitando as ferramentas e processos que a ABR já utiliza.</p>
   </div>
 </section>
 
 <!-- 11 PROPOSTA -->
-<section class="s cream">
+<section class="s cream" data-tr="bars">
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">08</span> — Proposta de colaboração</div></div>
-  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Começar com uma entrega.<br><span class="o">Construir uma parceria.</span></h2>
+  <h2 class="h sp" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Começar com uma entrega.<br><span class="o">Construir uma parceria.</span></h2>
   <div style="display:grid;grid-template-columns:2fr 1fr;gap:5%;margin-top:5%">
     <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="card"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">01</div><h3>Diagnóstico</h3><p>Estrutura atual, oportunidades e jornada do cliente.</p></div>
-      <div class="card"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">02</div><h3>Design & Experiência</h3><p>Arquitetura, fluxos, interface e protótipo.</p></div>
-      <div class="card"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">03</div><h3>Implementação & Evolução</h3><p>Integrações, automações e melhoria contínua.</p></div>
+      <div class="card rv"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">01</div><h3>Diagnóstico</h3><p>Estrutura atual, oportunidades e jornada do cliente.</p></div>
+      <div class="card rv"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">02</div><h3>Design & Experiência</h3><p>Arquitetura, fluxos, interface e protótipo.</p></div>
+      <div class="card rv"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">03</div><h3>Implementação & Evolução</h3><p>Integrações, automações e melhoria contínua.</p></div>
     </div>
-    <div style="background:var(--k);color:var(--c);padding:1.6vw"><div class="lab o">Entregáveis possíveis</div>
+    <div class="rv par" data-depth="10" style="background:var(--k);color:var(--c);padding:1.6vw"><div class="lab o">Entregáveis possíveis</div>
       <div class="card" style="border:0;padding-top:.8em"><ul><li>Auditoria UX/UI</li><li>Arquitetura da informação</li><li>Wireframes</li><li>Design da landing page</li><li>Protótipo navegável</li><li>Estrutura responsiva</li><li>Plano de evolução digital</li></ul></div></div>
   </div>
 </section>
 
-<!-- 12 ENCERRAMENTO -->
-<section class="s grain">
-  <div class="ht" style="color:var(--o);width:55%;height:120%;left:-10%;top:-10%;opacity:.7"></div>
+<!-- 12 ENCERRAMENTO — vídeo 08 -->
+<section class="s" data-tr="circle">
+  <div class="media par" data-v="v08" data-depth="-14" style="left:0;top:0;width:46%;height:100%"><div class="ph"></div><video muted playsinline loop preload="none"></video></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(270deg,var(--k) 52%,transparent 80%);z-index:1"></div>
   <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">09</span> — Próximo passo</div></div>
-  <div style="position:absolute;right:6%;left:30%;top:50%;transform:translateY(-50%);text-align:right">
-    <h2 class="h lc" style="font-size:clamp(34px,5.2vw,96px)">Vamos transformar oportunidades em <span class="o">projetos?</span></h2>
-    <p class="t" style="margin:3vh 0 0 auto">Mais do que entregar interfaces, quero construir experiências e soluções que façam sentido para o negócio da ABR.</p>
+  <div class="z" style="position:absolute;right:6%;left:34%;top:50%;transform:translateY(-50%);text-align:right">
+    <h2 class="h lc sp" style="font-size:clamp(34px,5vw,92px)">Vamos transformar oportunidades em <span class="o">projetos?</span></h2>
+    <p class="t rv" style="margin:3vh 0 0 auto">Mais do que entregar interfaces, quero construir experiências e soluções que façam sentido para o negócio da ABR.</p>
   </div>
-  <div class="bot"><div class="mini">Obrigado pela oportunidade</div><div class="mini" style="text-align:right">Pedro Henrique<br>UX/UI Designer | Product Designer</div></div>
+  <div class="bot"><div class="mini rv">Obrigado pela oportunidade</div><div class="mini rv" style="text-align:right">Pedro Henrique<br>UX/UI Designer | Product Designer</div></div>
 </section>
 
 </div>
 <div class="nav" id="nav"></div>
 <script>
-const s=[...document.querySelectorAll('.s')];let i=0;
-function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));
-document.getElementById('nav').textContent=(i+1)+' / '+s.length+'  •  ← →';document.getElementById('bar').style.width=((i+1)/s.length*100)+'%'}
-addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
-addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));go((parseInt(location.hash.slice(1))||1)-1);
+(()=>{
+const S=[...document.querySelectorAll('.s')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB=matchMedia('(max-width:820px),(pointer:coarse)').matches;
+const HAS=typeof gsap!=='undefined';
+let i=-1,busy=false;const TL=[];const MQ=[];
+
+/* --- split text into masked characters --- */
+function split(el){
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
+        const w=document.createElement('span');w.className='w';
+        [...p].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;w.appendChild(s)});f.appendChild(w)});
+      c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};
+  walk(el)}
+document.querySelectorAll('.sp').forEach(split);
+
+/* --- counters --- */
+const fmt=(v,el)=>el.dataset.fmt==='pt'?Math.round(v).toLocaleString('pt-BR'):Math.round(v);
+
+/* --- per-slide entrance timeline --- */
+function build(s,k){
+  const tl=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
+  const ch=s.querySelectorAll('.sp .ch');
+  const sp=s.querySelector('.sp');
+  if(sp&&sp.dataset.anim==='scale'){
+    tl.from(ch,{yPercent:120,rotate:8,duration:1.2,stagger:.025},0).from(sp,{scale:1.12,duration:1.8,transformOrigin:'left bottom'},0);
+  }else if(ch.length){tl.from(ch,{yPercent:115,duration:1,stagger:.012},0)}
+  s.querySelectorAll('.row').forEach((r,n)=>tl.from(r,{xPercent:60*(+r.dataset.dir),opacity:0,duration:1.4,ease:'power4.out'},n*.08));
+  const rv=s.querySelectorAll('.rv');if(rv.length)tl.from(rv,{y:40,opacity:0,duration:.9,stagger:.06},.35);
+  const keys=s.querySelectorAll('.key');if(keys.length)tl.from(keys,{y:-90,rotate:()=>gsap.utils.random(-20,20),opacity:0,duration:.8,ease:'back.out(2)',stagger:.05},.2);
+  s.querySelectorAll('.media').forEach(m=>tl.fromTo(m,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.4,ease:'expo.inOut'},0));
+  s.querySelectorAll('.line').forEach(l=>tl.from(l,{scaleX:0,duration:1.6,ease:'power3.inOut'},.6));
+  s.querySelectorAll('.cnt').forEach(c=>{const o={v:0};
+    tl.fromTo(o,{v:0},{v:+c.dataset.to,duration:1.6,ease:'power2.out',immediateRender:true,onUpdate(){c.textContent=fmt(o.v,c)}},.6)});
+  return tl}
+
+/* --- transitions --- */
+const tr=document.getElementById('tr'),P=tr.querySelector('.p'),B=tr.querySelectorAll('.bars i'),W=tr.querySelector('.word');
+function transition(type,word,dir,mid){
+  const tl=gsap.timeline();
+  if(type==='red'){gsap.set(P,{visibility:'visible',background:'var(--o)'});
+    const a=dir>0?['inset(0 100% 0 0)','inset(0 0% 0 0)','inset(0 0 0 100%)']:['inset(0 0 0 100%)','inset(0 0 0 0%)','inset(0 100% 0 0)'];
+    tl.fromTo(P,{clipPath:a[0]},{clipPath:a[1],duration:.55,ease:'expo.in'}).add(mid).to(P,{clipPath:a[2],duration:.7,ease:'expo.out'}).set(P,{visibility:'hidden'})}
+  else if(type==='bars'){tl.to(B,{scaleY:1,transformOrigin:dir>0?'top':'bottom',duration:.45,ease:'power4.in',stagger:.04}).add(mid)
+    .to(B,{scaleY:0,transformOrigin:dir>0?'bottom':'top',duration:.6,ease:'power4.out',stagger:.04})}
+  else if(type==='circle'){gsap.set(P,{visibility:'visible',background:'var(--k)'});
+    tl.fromTo(P,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',duration:.6,ease:'expo.in'}).add(mid)
+      .to(P,{clipPath:'circle(0% at 50% 50%)',duration:.7,ease:'expo.out'}).set(P,{visibility:'hidden'})}
+  else if(type==='word'){gsap.set(P,{visibility:'visible',background:'var(--o)'});W.textContent=word||'';
+    gsap.set(W,{visibility:'visible',xPercent:dir>0?0:-100,x:dir>0?innerWidth:0});
+    tl.fromTo(P,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.45,ease:'expo.in'})
+      .to(W,{x:dir>0?-W.offsetWidth-50:innerWidth+50,xPercent:0,duration:1.1,ease:'power2.inOut'},0)
+      .add(mid,.55).to(P,{clipPath:'inset(0 0 100% 0)',duration:.55,ease:'expo.out'},.65).set([P,W],{visibility:'hidden'})}
+  return tl}
+
+/* --- video handling: lazy load current + next only --- */
+function load(s){if(!s)return;s.querySelectorAll('.media').forEach(m=>{const v=m.querySelector('video');if(v.dataset.l)return;v.dataset.l=1;
+  const id=m.dataset.v;v.poster='videos/'+id+'.webp';
+  const a=document.createElement('source');a.src='videos/'+id+'.webm';a.type='video/webm';
+  const b=document.createElement('source');b.src='videos/'+id+'.mp4';b.type='video/mp4';
+  v.append(a,b);v.preload='auto';v.addEventListener('loadeddata',()=>m.classList.add('ready'),{once:true});v.load()})}
+function play(s,on){s.querySelectorAll('video').forEach(v=>{if(on){v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}else v.pause()})}
+
+/* --- marquees --- */
+document.querySelectorAll('.marq').forEach(m=>{if(!HAS||RM)return;MQ.push(gsap.to(m,{xPercent:-50,duration:+m.dataset.speed,ease:'none',repeat:-1,paused:true}))});
+function marq(s,on){s.querySelectorAll('.marq').forEach(m=>{const t=MQ.find(q=>q.targets()[0]===m);t&&(on?t.play():t.pause())})}
+
+/* --- navigation --- */
+const nav=document.getElementById('nav'),bar=document.getElementById('bar');
+function show(n){S.forEach((e,k)=>e.classList.toggle('on',k===n))}
+function go(n,instant){
+  n=Math.max(0,Math.min(S.length-1,n));if(n===i||busy)return;
+  const prev=i,dir=n>prev?1:-1,to=S[n],from=S[prev];
+  load(to);load(S[n+1]);
+  const enter=()=>{if(from){play(from,false);marq(from,false)}show(n);i=n;
+    nav.textContent=String(n+1).padStart(2,'0')+' / '+S.length;
+    if(HAS)gsap.to(bar,{width:((n+1)/S.length*100)+'%',duration:.6,ease:'power2.out'});else bar.style.width=((n+1)/S.length*100)+'%';
+    history.replaceState(null,'','#'+(n+1));play(to,true);marq(to,true);
+    if(HAS&&!RM){const t=TL[n];t.progress(0).timeScale(dir<0&&!instant?1.4:1).play()}};
+  if(!HAS||RM||instant||prev<0){enter();return}
+  busy=true;
+  // reverse outgoing content smoothly, then transition
+  TL[prev].timeScale(dir>0?2.2:3).reverse();
+  const type=(dir>0?to:from).dataset.tr||'red',word=(dir>0?to:from).dataset.word;
+  transition(MOB?'red':type,word,dir,enter).eventCallback('onComplete',()=>busy=false);
+}
+if(HAS&&!RM)S.forEach((s,k)=>TL[k]=build(s,k));
+addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);
+  if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+});
+addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1)});
+
+/* --- cursor, magnetic hover, parallax (desktop only) --- */
+if(HAS&&!RM&&!MOB){
+  document.body.classList.add('cur');const c=document.getElementById('cur');
+  const cx=gsap.quickTo(c,'x',{duration:.25,ease:'power3'}),cy=gsap.quickTo(c,'y',{duration:.25,ease:'power3'});
+  addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY);
+    const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+    S[i]&&S[i].querySelectorAll('.par').forEach(p=>{const d=+(p.dataset.depth||-12);gsap.to(p,{x:nx*d,y:ny*d,duration:1,ease:'power3.out',overwrite:'auto'})})});
+  document.querySelectorAll('.mag,.st,.card').forEach(m=>{
+    m.addEventListener('mouseenter',()=>c.classList.add('big'));
+    m.addEventListener('mouseleave',()=>{c.classList.remove('big');if(m.classList.contains('mag'))gsap.to(m,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'})});
+    if(m.classList.contains('mag'))m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();
+      gsap.to(m,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.35,duration:.4,ease:'power3.out'})});
+  });
+}else document.getElementById('cur').style.display='none';
+
+go((parseInt(location.hash.slice(1))||1)-1,true);
+if(HAS&&!RM&&location.search.includes('end')){TL[i].progress(1);gsap.globalTimeline.pause()}
+})();
 </script>
 </body>
 </html>
