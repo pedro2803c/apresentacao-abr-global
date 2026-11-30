@@ -1,0 +1,60 @@
+/* Live Product Demonstration — Operação Europa (Brutalist Editorial) */
+#demo-europa-overlay{position:fixed;inset:0;z-index:90;background:var(--k);color:var(--c);overflow-y:auto;overflow-x:hidden;display:none;scroll-behavior:smooth}
+#demo-europa-overlay.open{display:block}
+.de-topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(8,8,8,.92);border-bottom:1px solid rgba(242,233,223,.16);backdrop-filter:blur(10px)}
+.de-brand{font-family:Archivo,sans-serif;font-weight:900;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.de-brand span{color:var(--o)}
+.de-back{background:var(--o);color:var(--k);border:0;padding:8px 14px;font-family:Archivo,sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s}
+.de-back:hover{background:var(--c);transform:translateY(-1px)}
+
+.de-sec{padding:9vh 6vw;border-bottom:1px solid rgba(242,233,223,.12);position:relative}
+.de-sec.cream{background:var(--c);color:var(--k);border-color:rgba(8,8,8,.14)}
+.de-kicker{font-family:Archivo,sans-serif;font-weight:800;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--o);margin-bottom:12px}
+.de-h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(44px,8vw,130px);letter-spacing:-.05em;line-height:.88;text-transform:uppercase}
+.de-h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(30px,4.5vw,72px);letter-spacing:-.045em;line-height:.92;text-transform:uppercase;margin-bottom:24px}
+.de-sub{font-size:clamp(15px,1.4vw,22px);line-height:1.5;max-width:48ch;opacity:.86;margin:20px 0 32px}
+.de-cta{display:inline-block;background:var(--o);color:var(--k);border:0;padding:14px 26px;font-family:Archivo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.de-cta:hover{background:var(--c);transform:translateY(-2px)}
+
+/* Hero backdrop */
+.de-hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.de-hero-bg{position:absolute;right:-5%;top:10%;width:48%;height:80%;background:radial-gradient(circle at 40% 40%,rgba(232,61,39,.35),transparent 55%),repeating-linear-gradient(90deg,rgba(242,233,223,.06) 0 1px,transparent 1px 40px);pointer-events:none;animation:deCam 16s ease-in-out infinite alternate}
+@keyframes deCam{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-3%,2%)}}
+
+/* Como Funciona */
+.de-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.de-step-btn{border:1.5px solid rgba(242,233,223,.25);background:#0e0e0e;color:var(--c);padding:16px;text-align:left;cursor:pointer;transition:all .2s}
+.de-step-btn:hover,.de-step-btn.active{border-color:var(--o);background:var(--o);color:var(--k)}
+.de-step-btn b{font-family:Archivo,sans-serif;font-weight:900;font-size:13px;display:block;text-transform:uppercase;line-height:1.25}
+.de-step-panel{border-left:4px solid var(--o);background:#111;padding:22px 26px;font-size:15px;line-height:1.6}
+
+/* Estrutura da Operação */
+.de-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.de-node{flex:1;min-width:160px;border:1.5px solid currentColor;padding:18px 14px;font-family:Archivo,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;text-align:center;cursor:pointer;transition:all .2s}
+.de-node:hover,.de-node.active{background:var(--o);border-color:var(--o);color:var(--k)}
+.de-arrow{font-family:Archivo,sans-serif;font-weight:900;font-size:20px;color:var(--o)}
+
+/* Diferenciais & FAQ */
+.de-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.de-mod{border:1.5px solid rgba(242,233,223,.22);padding:18px;background:#0e0e0e;cursor:pointer;transition:border-color .2s}
+.de-mod:hover{border-color:var(--o)}
+.de-mod h4{font-family:Archivo,sans-serif;font-weight:900;font-size:16px;text-transform:uppercase;display:flex;justify-content:space-between}
+.de-mod p{font-size:14px;line-height:1.5;opacity:.85;margin-top:10px;display:none}
+.de-mod.open p{display:block}
+.de-acc{border-bottom:1px solid rgba(8,8,8,.2);padding:16px 0;cursor:pointer}
+.de-acc h4{font-family:Archivo,sans-serif;font-weight:900;font-size:17px;display:flex;justify-content:space-between}
+.de-acc p{font-size:14px;line-height:1.55;margin-top:10px;display:none;opacity:.85}
+.de-acc.open p{display:block}
+
+/* Multistep Form */
+.de-form-box{max-width:680px;border:1.5px solid rgba(242,233,223,.25);padding:28px;background:#0d0d0d}
+.de-prog{height:4px;background:rgba(242,233,223,.15);margin-bottom:22px}
+.de-prog-bar{height:100%;background:var(--o);width:33%;transition:width .3s}
+.de-opt-list{display:grid;gap:10px;margin:16px 0 22px}
+.de-opt{border:1.5px solid rgba(242,233,223,.28);background:transparent;color:var(--c);padding:14px 16px;text-align:left;font-family:Archivo,sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;cursor:pointer}
+.de-opt:hover,.de-opt.sel{background:var(--o);border-color:var(--o);color:var(--k)}
+.de-input{width:100%;padding:12px 14px;margin-bottom:12px;background:#161616;border:1px solid rgba(242,233,223,.25);color:var(--c);font-family:Inter,sans-serif;font-size:14px}
+
+@media (max-width:900px){
+  .de-steps,.de-grid-2{grid-template-columns:1fr}
+}
