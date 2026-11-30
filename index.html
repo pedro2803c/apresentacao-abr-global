@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pedro Henrique × ABR Global</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0B0B0B;--c:#ECE5D8;--o:#FF4D1F;--g:#8A857C}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+.deck{width:100vw;height:100vh;display:grid;place-items:center}
+.s{position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s;padding:5.5% 6%;color:var(--c);background:var(--k)}
+.s.on{opacity:1;pointer-events:auto}
+.cream{background:var(--c);color:var(--k)}.org{background:var(--o);color:var(--k)}
+.h{font-family:Archivo;font-weight:900;letter-spacing:-.045em;line-height:.88;text-transform:uppercase}
+.lc{text-transform:none;letter-spacing:-.05em}
+.t{font-size:clamp(14px,1.25vw,22px);line-height:1.5;max-width:46ch;color:inherit;opacity:.85}
+.lab{font-family:Archivo;font-weight:800;font-size:clamp(10px,.8vw,14px);letter-spacing:.25em;text-transform:uppercase}
+.o{color:var(--o)}
+/* halftone */
+.ht{position:absolute;border-radius:50%;background-image:radial-gradient(circle,currentColor 32%,transparent 34%);background-size:9px 9px;-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%)}
+.grain::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+/* chrome */
+.top,.bot{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center}
+.top{top:4%}.bot{bottom:4%}
+.logo{font-family:Archivo;font-weight:900;font-size:clamp(18px,1.8vw,32px)}
+.logo i{color:var(--o);font-style:normal}
+.mini{font-size:clamp(8px,.65vw,12px);letter-spacing:.15em;text-transform:uppercase;font-weight:600;line-height:1.3}
+.num{font-family:Archivo;font-weight:900;color:var(--o)}
+/* keys */
+.keys{display:flex;gap:1%;justify-content:center}
+.key{width:7.5%;aspect-ratio:1;background:linear-gradient(#2a2a2a,#0d0d0d);border-radius:12%;box-shadow:0 .6vw 0 #000,0 1vw 2vw rgba(0,0,0,.35),inset 0 .2vw 0 #444;display:grid;place-items:center;color:var(--c);font-family:Inter;font-weight:500;font-size:clamp(14px,1.6vw,30px)}
+.grid{display:grid;gap:2.2%}
+.card{border-top:2px solid currentColor;padding-top:1.2em}
+.card h3{font-family:Archivo;font-weight:900;font-size:clamp(14px,1.5vw,28px);text-transform:uppercase;letter-spacing:-.02em;margin:.4em 0}
+.card p,.card li{font-size:clamp(11px,.95vw,17px);line-height:1.45;opacity:.8}
+.card ul{list-style:none}.card li::before{content:"→ ";color:var(--o)}
+.big{font-size:clamp(40px,7vw,130px)}
+.stack{position:absolute;left:-2%;right:-2%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.stack div{font-family:Archivo;font-weight:900;font-size:16.5vw;font-size:min(13.2vw,23.5vh);line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-align:center;color:var(--c)}
+.stack div.out{color:transparent;-webkit-text-stroke:2px var(--c)}
+.nav{position:fixed;bottom:14px;right:18px;color:#777;font:12px Inter;z-index:9}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--o);z-index:9;transition:width .4s}
+.flow{display:flex;gap:1%;align-items:stretch}
+.flow .st{flex:1;border:1.5px solid rgba(236,229,216,.25);padding:1.2vw;position:relative}
+.flow .st:nth-child(odd){background:rgba(255,77,31,.08)}
+.flow .st b{font-family:Archivo;font-weight:900;font-size:clamp(11px,1.05vw,19px);text-transform:uppercase;display:block;margin:.6em 0 .4em}
+.flow .st span{font-size:clamp(9px,.78vw,14px);opacity:.75;line-height:1.4;display:block}
+.stat b{font-family:Archivo;font-weight:900;font-size:clamp(28px,4vw,76px);letter-spacing:-.05em;line-height:.9;display:block;white-space:nowrap;margin-bottom:.3em}.stat p{font-size:clamp(11px,.95vw,17px);line-height:1.45}
+.pill{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:.45em 1.1em;margin:.25em;font-family:Archivo;font-weight:800;font-size:clamp(10px,1vw,18px);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="deck">
+
+<!-- 01 CAPA -->
+<section class="s grain">
+  <div class="ht" style="color:#555;width:70%;height:140%;right:-15%;top:-20%"></div>
+  <div class="ht" style="color:var(--o);width:35%;height:60%;right:12%;top:30%;background-size:7px 7px"></div>
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini" style="text-align:right">Design • Experience<br>Technology</div></div>
+  <div style="position:absolute;left:6%;bottom:16%">
+    <div class="lab o" style="margin-bottom:2vh">Proposta de colaboração</div>
+    <h1 class="h big">Pedro<br>Henrique<br><span class="o">× ABR</span> Global</h1>
+  </div>
+  <div class="bot"><div class="mini">#UX/UI • Product • Digital Experience</div><div class="mini">2026</div></div>
+</section>
+
+<!-- 02 QUEM SOU -->
+<section class="s cream">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">01</span> — Quem sou eu</div></div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5%;height:100%;align-items:center">
+    <div>
+      <div class="lab o" style="margin-bottom:2vh">UX/UI Designer • Product Designer • Digital Experience</div>
+      <h2 class="h lc" style="font-size:clamp(34px,5vw,92px)">Design que conecta pessoas, produtos e negócios.</h2>
+      <p class="t" style="margin-top:3vh">Designer Digital com mais de 5 anos criando experiências, produtos e interfaces orientados às necessidades dos usuários e aos objetivos de negócio.</p>
+    </div>
+    <div class="keys" style="flex-direction:column;align-items:flex-end;gap:2vh">
+      <div style="display:flex;gap:1vw"><div class="key" style="width:7vw">P</div><div class="key" style="width:7vw">E</div><div class="key" style="width:7vw">S</div></div>
+      <div style="display:flex;gap:1vw"><div class="key" style="width:7vw">D</div><div class="key" style="width:7vw;background:var(--o);color:var(--k);box-shadow:0 .6vw 0 #a52a0c">E</div><div class="key" style="width:7vw">S</div></div>
+      <div style="display:flex;gap:1vw"><div class="key" style="width:7vw">T</div><div class="key" style="width:7vw">E</div><div class="key" style="width:7vw">C</div></div>
+      <div class="lab" style="margin-top:1vh">Pesquisa. Design. Tecnologia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PILARES (statement) -->
+<section class="s grain">
+  <div class="stack">
+    <div class="out">PESQUISA</div><div style="color:var(--o)">DESIGN</div><div class="out">TECNOLOGIA</div>
+  </div>
+  <div class="bot"><div class="mini">Transformo necessidades e oportunidades em experiências funcionais, intuitivas e consistentes</div><div class="logo">P<i>.</i>H</div></div>
+</section>
+
+<!-- 04 EXPERIÊNCIA -->
+<section class="s">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">02</span> — Experiência profissional</div></div>
+  <div style="margin-top:6%">
+    <h2 class="h" style="font-size:clamp(30px,4.2vw,78px)">Experiência construída.<br><span class="o">Projetos reais.</span> Diferentes mercados.</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1.3fr 1fr;margin-top:5%">
+    <div class="card"><div class="lab o">Jun 2024 — Set 2025</div><h3>Beeviral</h3><p>UX/UI Designer. Projetos digitais, interfaces, experiência do usuário e soluções visuais.</p></div>
+    <div class="card"><div class="lab o">Marcas e projetos</div>
+      <div style="margin-top:.8em"><span class="pill">Globoplay</span><span class="pill">iFood</span><span class="pill">Doots</span><span class="pill">Lacta</span><span class="pill">eureciclo</span></div></div>
+    <div class="card"><div class="lab o">Projeto autoral • 2025</div><h3>Honey+</h3><p>Plataforma de avaliação de filmes: pesquisa, estrutura de produto e interface.</p></div>
+  </div>
+</section>
+
+<!-- 05 ESPECIALIDADES -->
+<section class="s cream">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">03</span> — Especialidades</div></div>
+  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Não é apenas sobre design.<br><span class="o">É sobre como as coisas funcionam.</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);row-gap:4vh;margin-top:4%">
+    <div class="card"><span class="num">01</span><h3>UX Research</h3><p>Comportamentos, necessidades e dificuldades viram oportunidades.</p></div>
+    <div class="card"><span class="num">02</span><h3>UX/UI Design</h3><p>Problemas viram jornadas intuitivas e interfaces funcionais.</p></div>
+    <div class="card"><span class="num">03</span><h3>Product Design</h3><p>Produtos que conectam experiência do usuário e negócio.</p></div>
+    <div class="card"><span class="num">04</span><h3>Design Systems</h3><p>Padrões e componentes para consistência e escala.</p></div>
+    <div class="card"><span class="num">05</span><h3>Web Design</h3><p>Sites e landing pages com foco em comunicação e conversão.</p></div>
+    <div class="card"><span class="num">06</span><h3>AI & Automation</h3><p>IA e ferramentas digitais para simplificar processos.</p></div>
+  </div>
+</section>
+
+<!-- 06 ABR -->
+<section class="s org">
+  <div class="ht" style="color:#000;width:60%;height:130%;right:-25%;top:-35%;opacity:.35"></div>
+  <div class="top"><div class="logo" style="color:var(--k)">P.H</div><div class="mini"><span style="font-weight:900">04</span> — O que observei na ABR</div></div>
+  <h2 class="h" style="font-size:clamp(28px,4vw,74px);margin-top:5%;max-width:80%">Uma marca com autoridade.<br>Um negócio pronto para expandir.</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:6%;position:relative">
+    <div class="card stat"><b>598 mil</b><p>seguidores: audiência expressiva e canal de relacionamento.</p></div>
+    <div class="card stat"><b>+5.000</b><p>alunos: experiência educacional e comunidade construída.</p></div>
+    <div class="card stat"><b>+10 anos</b><p>conectando negócios ao cenário internacional.</p></div>
+    <div class="card stat"><b>4 frentes</b><p>Importação, China, Operação Europa e educação.</p></div>
+  </div>
+  <div class="bot"><div class="mini" style="max-width:60%">Minha percepção: conectar ainda mais a força da marca à experiência digital dos clientes</div></div>
+</section>
+
+<!-- 07 VALOR -->
+<section class="s">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">05</span> — Onde posso agregar valor</div></div>
+  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Design e tecnologia<br><span class="o">a serviço do crescimento.</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:5%">
+    <div class="card"><span class="num">01</span><h3>Digital Experience & Conversão</h3><ul><li>Landing pages estratégicas</li><li>UX/UI e arquitetura</li><li>Experiência mobile</li><li>Formulários otimizados</li><li>Jornadas comerciais</li></ul></div>
+    <div class="card"><span class="num">02</span><h3>Produtos Digitais</h3><ul><li>Áreas de membros</li><li>Onboarding de alunos</li><li>Interfaces e dashboards</li><li>Organização de conteúdo</li><li>Design Systems</li></ul></div>
+    <div class="card"><span class="num">03</span><h3>Comunicação & Direção de Arte</h3><ul><li>Direção de arte</li><li>Criativos de campanha</li><li>Apresentações comerciais</li><li>Materiais e PDFs</li><li>Identidade de campanhas</li></ul></div>
+    <div class="card"><span class="num">04</span><h3>IA & Automação</h3><ul><li>Assistentes com IA</li><li>Qualificação de leads</li><li>Integrações com CRM</li><li>Follow-up automático</li><li>Processos comerciais</li></ul></div>
+  </div>
+</section>
+
+<!-- 08 EUROPA statement -->
+<section class="s cream">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">06</span> — Aplicação prática</div></div>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4vh">
+    <div class="lab">Uma oportunidade que merece uma experiência à altura</div>
+    <div class="keys" style="width:100%"><div class="key">E</div><div class="key">U</div><div class="key">R</div><div class="key" style="background:var(--o);color:var(--k);box-shadow:0 .6vw 0 #a52a0c">O</div><div class="key">P</div><div class="key">A</div></div>
+  </div>
+  <div class="bot"><div class="mini">#OperaçãoEuropa</div><div class="mini">Projeto-piloto</div></div>
+</section>
+
+<!-- 09 EUROPA detalhe -->
+<section class="s">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">06</span> — Operação Europa</div></div>
+  <div class="lab o" style="margin-top:5%">A estrutura hoje</div>
+  <div class="flow" style="margin-top:2vh">
+    <div class="st"><span class="num">01</span><b>Fornecimento</b><span>de mercadorias</span></div>
+    <div class="st"><span class="num">02</span><b>Treinamento</b><span>e suporte</span></div>
+    <div class="st"><span class="num">03</span><b>Abertura</b><span>de empresa</span></div>
+    <div class="st"><span class="num">04</span><b>Armazenagem</b><span>e distribuição</span></div>
+    <div class="st"><span class="num">05</span><b>Venda</b><span>nos marketplaces europeus</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:6%">
+    <div><div class="lab o">Minha proposta</div><h2 class="h lc" style="font-size:clamp(24px,2.8vw,52px);margin-top:1.5vh">Uma landing page que explique a operação de forma clara, visual e estratégica.</h2></div>
+    <div class="card"><ul><li>Como funciona o modelo de negócio</li><li>Quais são as etapas</li><li>O que está incluído</li><li>Quais são os diferenciais</li><li>Respostas às principais dúvidas</li><li>Como avançar comercialmente</li></ul>
+      <p style="margin-top:1.5vh"><b class="o">Objetivo:</b> facilitar a compreensão, fortalecer a confiança e melhorar a experiência.</p></div>
+  </div>
+</section>
+
+<!-- 10 ECOSSISTEMA -->
+<section class="s grain">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">07</span> — Ecossistema digital</div></div>
+  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Cada ponto de contato<br><span class="o">faz parte da experiência.</span></h2>
+  <div class="flow" style="margin-top:6%">
+    <div class="st"><span class="num">01</span><b>Atração</b><span>Instagram, campanhas e conteúdo</span></div>
+    <div class="st"><span class="num">02</span><b>Apresentação</b><span>Landing pages e produtos</span></div>
+    <div class="st"><span class="num">03</span><b>Captação</b><span>Formulários e identificação</span></div>
+    <div class="st"><span class="num">04</span><b>Qualificação</b><span>Organização e segmentação</span></div>
+    <div class="st"><span class="num">05</span><b>Relacionamento</b><span>CRM, atendimento, follow-up</span></div>
+    <div class="st"><span class="num">06</span><b>Experiência</b><span>Onboarding e área de membros</span></div>
+  </div>
+  <div style="margin-top:3vh;border:1.5px solid var(--o);padding:1.2vw 1.6vw;display:flex;gap:2vw;align-items:center">
+    <div class="lab o" style="white-space:nowrap">Tecnologia como conexão</div>
+    <p class="t" style="max-width:none">IA e automações integrando as etapas, respeitando as ferramentas e processos que a ABR já utiliza.</p>
+  </div>
+</section>
+
+<!-- 11 PROPOSTA -->
+<section class="s cream">
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">08</span> — Proposta de colaboração</div></div>
+  <h2 class="h" style="font-size:clamp(28px,3.8vw,70px);margin-top:5%">Começar com uma entrega.<br><span class="o">Construir uma parceria.</span></h2>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:5%;margin-top:5%">
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">01</div><h3>Diagnóstico</h3><p>Estrutura atual, oportunidades e jornada do cliente.</p></div>
+      <div class="card"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">02</div><h3>Design & Experiência</h3><p>Arquitetura, fluxos, interface e protótipo.</p></div>
+      <div class="card"><div class="h" style="font-size:clamp(40px,5vw,90px);color:var(--o)">03</div><h3>Implementação & Evolução</h3><p>Integrações, automações e melhoria contínua.</p></div>
+    </div>
+    <div style="background:var(--k);color:var(--c);padding:1.6vw"><div class="lab o">Entregáveis possíveis</div>
+      <div class="card" style="border:0;padding-top:.8em"><ul><li>Auditoria UX/UI</li><li>Arquitetura da informação</li><li>Wireframes</li><li>Design da landing page</li><li>Protótipo navegável</li><li>Estrutura responsiva</li><li>Plano de evolução digital</li></ul></div></div>
+  </div>
+</section>
+
+<!-- 12 ENCERRAMENTO -->
+<section class="s grain">
+  <div class="ht" style="color:var(--o);width:55%;height:120%;left:-10%;top:-10%;opacity:.7"></div>
+  <div class="top"><div class="logo">P<i>.</i>H</div><div class="mini"><span class="num">09</span> — Próximo passo</div></div>
+  <div style="position:absolute;right:6%;left:30%;top:50%;transform:translateY(-50%);text-align:right">
+    <h2 class="h lc" style="font-size:clamp(34px,5.2vw,96px)">Vamos transformar oportunidades em <span class="o">projetos?</span></h2>
+    <p class="t" style="margin:3vh 0 0 auto">Mais do que entregar interfaces, quero construir experiências e soluções que façam sentido para o negócio da ABR.</p>
+  </div>
+  <div class="bot"><div class="mini">Obrigado pela oportunidade</div><div class="mini" style="text-align:right">Pedro Henrique<br>UX/UI Designer | Product Designer</div></div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script>
+const s=[...document.querySelectorAll('.s')];let i=0;
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('nav').textContent=(i+1)+' / '+s.length+'  •  ← →';document.getElementById('bar').style.width=((i+1)/s.length*100)+'%'}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
