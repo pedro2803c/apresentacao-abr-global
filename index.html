@@ -274,7 +274,7 @@ const S=[...document.querySelectorAll('.s')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOB=matchMedia('(max-width:820px),(pointer:coarse)').matches;
 const HAS=typeof gsap!=='undefined';
-let i=-1,busy=false;const TL=[];const MQ=[];
+let i=-1,busy=false,curTr=null;const TL=[];const MQ=[];
 
 /* --- split text into masked characters --- */
 function split(el){
@@ -342,20 +342,23 @@ function marq(s,on){s.querySelectorAll('.marq').forEach(m=>{const t=MQ.find(q=>q
 const nav=document.getElementById('nav'),bar=document.getElementById('bar');
 function show(n){S.forEach((e,k)=>e.classList.toggle('on',k===n))}
 function go(n,instant){
-  n=Math.max(0,Math.min(S.length-1,n));if(n===i||busy)return;
+  if(busy&&curTr){curTr.progress(1);busy=false}
+  n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;
   const prev=i,dir=n>prev?1:-1,to=S[n],from=S[prev];
   load(to);load(S[n+1]);
   const enter=()=>{if(from){play(from,false);marq(from,false)}show(n);i=n;
     nav.textContent=String(n+1).padStart(2,'0')+' / '+S.length;
     if(HAS)gsap.to(bar,{width:((n+1)/S.length*100)+'%',duration:.6,ease:'power2.out'});else bar.style.width=((n+1)/S.length*100)+'%';
     history.replaceState(null,'','#'+(n+1));play(to,true);marq(to,true);
-    if(HAS&&!RM){const t=TL[n];t.progress(0).timeScale(dir<0&&!instant?1.4:1).play()}};
+    if(HAS&&!RM){const t=TL[n];t.progress(0).timeScale(dir<0&&!instant?1.4:1).play();
+      setTimeout(()=>{if(i===n&&t.progress()<1&&!t.reversed())t.progress(1)},4500)}};
   if(!HAS||RM||instant||prev<0){enter();return}
   busy=true;
   // reverse outgoing content smoothly, then transition
   TL[prev].timeScale(dir>0?2.2:3).reverse();
   const type=(dir>0?to:from).dataset.tr||'red',word=(dir>0?to:from).dataset.word;
-  transition(MOB?'red':type,word,dir,enter).eventCallback('onComplete',()=>busy=false);
+  const me=curTr=transition(MOB?'red':type,word,dir,enter).eventCallback('onComplete',()=>busy=false);
+  setTimeout(()=>{if(curTr===me&&busy){me.progress(1);busy=false}},2600);
 }
 if(HAS&&!RM)S.forEach((s,k)=>TL[k]=build(s,k));
 addEventListener('keydown',e=>{
